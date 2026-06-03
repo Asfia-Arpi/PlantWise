@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeafWise — Indoor Plant Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F5F0;
+    --white: #FFFFFF;
+    --ink: #1C1C1A;
+    --ink-light: #4A4A47;
+    --ink-muted: #8A8A85;
+    --green-deep: #2D5016;
+    --green-mid: #4A7C2F;
+    --green-light: #7BAE50;
+    --green-pale: #E8F0DF;
+    --green-ultra: #F2F7EC;
+    --terra: #C4662A;
+    --terra-pale: #F5EBE0;
+    --gold: #B8952A;
+    --border: rgba(28,28,26,0.1);
+    --border-strong: rgba(28,28,26,0.18);
+    --radius: 4px;
+    --radius-lg: 12px;
+    --shadow: 0 2px 20px rgba(28,28,26,0.07);
+    --shadow-hover: 0 8px 32px rgba(28,28,26,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2.5rem;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--green-deep);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo span { color: var(--terra); font-style: italic; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--ink-light);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -2px; left: 0; right: 0; height: 1px;
+    background: var(--green-mid);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  .nav-links a:hover { color: var(--green-deep); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: var(--green-deep);
+    color: var(--white) !important;
+    padding: 8px 18px;
+    border-radius: 2px;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--green-mid) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 64px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 4rem 5rem 4rem;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px; height: 1px;
+    background: var(--terra);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--green-deep);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--terra);
+  }
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--ink-light);
+    max-width: 400px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green-deep);
+    color: var(--white);
+    padding: 14px 28px;
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.25s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--green-mid); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--green-deep);
+    padding: 13px 28px;
+    border: 1px solid var(--green-deep);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.25s;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--green-ultra); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--green-deep);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--ink-muted); margin-top: 4px; letter-spacing: 0.04em; }
+
+  .hero-right {
+    background: var(--green-pale);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+    overflow: hidden;
+  }
+  .hero-plant-card {
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: flex-end;
+    padding: 1.25rem;
+    min-height: 220px;
+  }
+  .hero-plant-card svg { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); opacity: 0.18; width: 180px; height: 180px; }
+  .hero-plant-card:nth-child(1) { background: #D4E8C2; }
+  .hero-plant-card:nth-child(2) { background: #EAD9C5; grid-row: span 2; }
+  .hero-plant-card:nth-child(3) { background: #C5D9C8; }
+  .hero-plant-tag {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(4px);
+    padding: 6px 10px;
+    border-radius: 2px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    position: relative; z-index: 1;
+  }
+  .plant-illustration {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-header { margin-bottom: 3.5rem; }
+  .section-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--green-deep);
+    line-height: 1.15;
+  }
+  .section-desc {
+    font-size: 0.95rem;
+    color: var(--ink-light);
+    max-width: 520px;
+    margin-top: 1rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  /* CATALOG */
+  #catalog { background: var(--white); }
+  .filter-bar {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .filter-btn {
+    padding: 7px 16px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--ink-light);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--green-deep);
+    border-color: var(--green-deep);
+    color: var(--white);
+  }
+  .plant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .plant-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .plant-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--border-strong);
+  }
+  .plant-card-img {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .plant-card-body { padding: 1.25rem; }
+  .plant-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--green-deep);
+    margin-bottom: 2px;
+  }
+  .plant-latin {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--ink-muted);
+    margin-bottom: 0.75rem;
+  }
+  .plant-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 0.75rem; }
+  .tag {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .tag-light { background: #FFF8E0; color: #8A6A00; }
+  .tag-easy { background: var(--green-ultra); color: var(--green-mid); }
+  .tag-medium { background: var(--terra-pale); color: var(--terra); }
+  .tag-water { background: #E0F0FF; color: #2A5C8A; }
+  .tag-purify { background: #EDE0FF; color: #5A2A8A; }
+  .plant-card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+  .care-dots { display: flex; gap: 3px; }
+  .care-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--green-light);
+  }
+  .care-dot.empty { background: var(--border-strong); }
+
+  /* CARE GUIDE */
+  #care { background: var(--cream); }
+  .care-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+  .care-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s;
+  }
+  .care-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .care-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .care-card.water::before { background: #4A9FD4; }
+  .care-card.light::before { background: var(--gold); }
+  .care-card.soil::before { background: var(--terra); }
+  .care-card.humidity::before { background: var(--green-mid); }
+  .care-card.temp::before { background: #D44A4A; }
+  .care-card.feed::before { background: #9A4AD4; }
+  .care-icon {
+    font-size: 2rem; margin-bottom: 0.75rem;
+    display: block;
+  }
+  .care-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--green-deep);
+    margin-bottom: 0.5rem;
+  }
+  .care-body {
+    font-size: 0.875rem;
+    color: var(--ink-light);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .care-tip {
+    margin-top: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    background: var(--green-ultra);
+    border-radius: var(--radius);
+    font-size: 0.78rem;
+    color: var(--green-mid);
+    font-weight: 500;
+  }
+
+  /* SEASONAL CARE */
+  .seasonal { margin-top: 3rem; }
+  .season-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+  .season-tab {
+    padding: 10px 24px;
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: var(--ink-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+    background: none; border-left: none; border-right: none; border-top: none;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.04em;
+  }
+  .season-tab.active { color: var(--green-deep); border-bottom-color: var(--green-deep); }
+  .season-content { display: none; }
+  .season-content.active { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+  .season-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+  }
+  .season-item h4 { font-size: 0.85rem; font-weight: 500; color: var(--green-deep); margin-bottom: 0.4rem; }
+  .season-item p { font-size: 0.8rem; color: var(--ink-muted); line-height: 1.65; }
+
+  /* PLACEMENT */
+  #placement { background: var(--white); }
+  .rooms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .room-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .room-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+  .room-header {
+    padding: 1.75rem 1.75rem 1rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .room-icon-wrap {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  .room-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--green-deep);
+    margin-bottom: 4px;
+  }
+  .room-cond { font-size: 0.78rem; color: var(--ink-muted); }
+  .room-divider { height: 1px; background: var(--border); margin: 0 1.75rem; }
+  .room-plants { padding: 1.25rem 1.75rem 1.75rem; }
+  .room-plant-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .room-plant-item:last-child { border-bottom: none; }
+  .room-plant-emoji { font-size: 1.4rem; }
+  .room-plant-name { font-size: 0.85rem; font-weight: 500; color: var(--ink); }
+  .room-plant-why { font-size: 0.75rem; color: var(--ink-muted); margin-top: 1px; }
+  .room-condition-badge {
+    margin-left: auto;
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* LIGHT MAP */
+  .light-guide {
+    margin-top: 3.5rem;
+    background: var(--cream);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    padding: 2rem;
+  }
+  .light-guide-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--green-deep);
+    margin-bottom: 1.5rem;
+  }
+  .light-zones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .light-zone {
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+  .lz-1 { background: #FFFBEC; border-color: #E8D98A; }
+  .lz-2 { background: #F0FAF0; border-color: #A8D4A8; }
+  .lz-3 { background: #EEF5FF; border-color: #A8BCD4; }
+  .lz-4 { background: #F5F5F5; border-color: #C0C0C0; }
+  .lz-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+  .lz-1 .lz-label { color: #8A6A00; }
+  .lz-2 .lz-label { color: var(--green-mid); }
+  .lz-3 .lz-label { color: #2A5C8A; }
+  .lz-4 .lz-label { color: #4A4A4A; }
+  .lz-name { font-size: 0.92rem; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .lz-where { font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 8px; }
+  .lz-plants { font-size: 0.78rem; color: var(--ink-light); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(28,28,26,0.6);
+    z-index: 200;
+    backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    max-width: 640px; width: 90%;
+    max-height: 85vh; overflow-y: auto;
+    box-shadow: 0 24px 80px rgba(28,28,26,0.2);
+  }
+  .modal-header {
+    padding: 2rem 2rem 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+  }
+  .modal-plant-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 400;
+    color: var(--green-deep);
+  }
+  .modal-plant-latin { font-size: 0.85rem; font-style: italic; color: var(--ink-muted); margin-top: 4px; }
+  .modal-close {
+    background: none; border: none; cursor: pointer;
+    font-size: 1.4rem; color: var(--ink-muted);
+    line-height: 1; padding: 4px; border-radius: 4px;
+    transition: color 0.2s;
+    flex-shrink: 0;
+  }
+  .modal-close:hover { color: var(--ink); }
+  .modal-body { padding: 1.5rem 2rem 2rem; }
+  .modal-emoji { font-size: 4rem; text-align: center; margin-bottom: 1.25rem; }
+  .modal-section-title {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--terra);
+    margin: 1.25rem 0 0.5rem;
+  }
+  .modal-text { font-size: 0.9rem; color: var(--ink-light); line-height: 1.75; }
+  .modal-care-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 0.5rem;
+  }
+  .modal-care-item {
+    background: var(--cream);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+  }
+  .mci-icon { font-size: 1.2rem; margin-bottom: 4px; }
+  .mci-label { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.06em; color: var(--ink-muted); text-transform: uppercase; }
+  .mci-val { font-size: 0.88rem; font-weight: 500; color: var(--ink); margin-top: 2px; }
+  .modal-rooms { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 0.5rem; }
+  .modal-room-tag {
+    padding: 4px 12px; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 500;
+    background: var(--green-ultra); color: var(--green-mid);
+    border: 1px solid #C5DCA8;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--green-deep);
+    color: rgba(255,255,255,0.6);
+    padding: 3rem 4rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--white);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+  .footer-brand span { font-style: italic; color: #A8D48A; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.8rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.9); }
+  .footer-copy { font-size: 0.78rem; width: 100%; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.12); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.6s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; opacity: 0; }
+  .delay-2 { animation-delay: 0.2s; opacity: 0; }
+  .delay-3 { animation-delay: 0.35s; opacity: 0; }
+  .delay-4 { animation-delay: 0.5s; opacity: 0; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 3rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .care-grid { grid-template-columns: 1fr; }
+    .rooms-grid { grid-template-columns: 1fr 1fr; }
+    .season-content.active { grid-template-columns: 1fr; }
+    .light-zones { grid-template-columns: 1fr 1fr; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 600px) {
+    .rooms-grid { grid-template-columns: 1fr; }
+    .modal-care-row { grid-template-columns: 1fr; }
+    .plant-grid { grid-template-columns: 1fr; }
+    .light-zones { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Leaf<span>Wise</span></a>
+  <ul class="nav-links">
+    <li><a href="#catalog">Plant Catalog</a></li>
+    <li><a href="#care">Care Guides</a></li>
+    <li><a href="#placement">Room Placement</a></li>
+    <li><a href="#placement" class="nav-cta">Find My Plant</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-left">
+    <p class="hero-eyebrow fade-up">Indoor Plant Guide</p>
+    <h1 class="hero-title fade-up delay-1">Every plant<br>has its <em>place</em></h1>
+    <p class="hero-sub fade-up delay-2">Discover which plants thrive in your home, where to place them, and how to keep them flourishing — room by room, season by season.</p>
+    <div class="hero-actions fade-up delay-3">
+      <a href="#catalog" class="btn-primary">Browse Plants</a>
+      <a href="#placement" class="btn-outline">Room Guide</a>
+    </div>
+    <div class="hero-stats fade-up delay-4">
+      <div>
+        <div class="stat-num">24+</div>
+        <div class="stat-label">Plant Profiles</div>
+      </div>
+      <div>
+        <div class="stat-num">6</div>
+        <div class="stat-label">Room Guides</div>
+      </div>
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Care Seasons</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-plant-card">
+      <div class="plant-illustration">🌿</div>
+      <div class="hero-plant-tag">Pothos — Low light hero</div>
+    </div>
+    <div class="hero-plant-card">
+      <div class="plant-illustration">🌵</div>
+      <div class="hero-plant-tag">Succulents — Zero fuss</div>
+    </div>
+    <div class="hero-plant-card">
+      <div class="plant-illustration">🌱</div>
+      <div class="hero-plant-tag">Peace Lily — Air purifier</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section id="catalog">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-eyebrow">Plant Catalog</p>
+      <h2 class="section-title">Find your perfect<br>indoor companion</h2>
+      <p class="section-desc">Browse our curated collection of indoor plants. Click any plant to see detailed care instructions.</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterPlants('all', this)">All Plants</button>
+      <button class="filter-btn" onclick="filterPlants('easy', this)">Easy Care</button>
+      <button class="filter-btn" onclick="filterPlants('air', this)">Air Purifying</button>
+      <button class="filter-btn" onclick="filterPlants('lowlight', this)">Low Light</button>
+      <button class="filter-btn" onclick="filterPlants('tropical', this)">Tropical</button>
+      <button class="filter-btn" onclick="filterPlants('succulent', this)">Succulents</button>
+    </div>
+
+    <div class="plant-grid" id="plantGrid"></div>
+  </div>
+</section>
+
+<!-- CARE GUIDE -->
+<section id="care">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-eyebrow">Care Guides</p>
+      <h2 class="section-title">The art of keeping<br>plants happy</h2>
+      <p class="section-desc">Six essential pillars of indoor plant care — from watering techniques to humidity management.</p>
+    </div>
+
+    <div class="care-grid">
+      <div class="care-card water">
+        <span class="care-icon">💧</span>
+        <h3 class="care-title">Watering</h3>
+        <p class="care-body">More plants die from overwatering than underwatering. Always check the top 2–3 cm of soil before watering — if it's still moist, wait. Use room-temperature water and water deeply until it drains from the bottom. Discard excess water from saucers to prevent root rot. Most tropical plants prefer consistent moisture; cacti and succulents want dry periods between waterings.</p>
+        <div class="care-tip">💡 Pro tip: Stick your finger into the soil up to the second knuckle. Dry? Water. Still damp? Wait two more days.</div>
+      </div>
+
+      <div class="care-card light">
+        <span class="care-icon">☀️</span>
+        <h3 class="care-title">Light & Positioning</h3>
+        <p class="care-body">Light is the most critical factor for plant health indoors. South-facing windows offer the most light year-round. East windows give gentle morning light. West windows provide strong afternoon light. North windows are best for truly low-light tolerant plants. Rotate your plants quarterly so all sides get even exposure, preventing lopsided growth.</p>
+        <div class="care-tip">💡 Pro tip: If a plant is reaching or leaning toward the light source, it needs more light or a better position.</div>
+      </div>
+
+      <div class="care-card soil">
+        <span class="care-icon">🪴</span>
+        <h3 class="care-title">Soil & Potting</h3>
+        <p class="care-body">Never use garden soil for indoor plants — it compacts and harbours pests. Use a quality potting mix suited to your plant type. Tropical plants love peat or coir-based mixes. Succulents and cacti need fast-draining sandy mixes. Orchids need bark chips. Repot when roots begin to emerge from drainage holes or circle the inside of the pot — usually every 1–2 years.</p>
+        <div class="care-tip">💡 Pro tip: Go up just one pot size when repotting. Too large a pot holds excess moisture and can lead to root rot.</div>
+      </div>
+
+      <div class="care-card humidity">
+        <span class="care-icon">🌫️</span>
+        <h3 class="care-title">Humidity</h3>
+        <p class="care-body">Most tropical houseplants originate from humid environments and prefer 50–70% humidity. Indoor air, especially in winter with heating, can drop to 20–30%. Signs of low humidity include brown leaf tips, crispy edges, and wilting. Group plants together to create a humid microclimate, place them near a pebble tray with water, or use a humidifier in plant-dense rooms.</p>
+        <div class="care-tip">💡 Pro tip: Misting only helps temporarily. A pebble tray or small humidifier provides far more consistent results.</div>
+      </div>
+
+      <div class="care-card temp">
+        <span class="care-icon">🌡️</span>
+        <h3 class="care-title">Temperature</h3>
+        <p class="care-body">Most indoor plants prefer temperatures between 15–27°C. Avoid placing plants near cold draughts, air conditioning vents, or heating radiators — sudden temperature swings stress plants. Tropical species dislike temperatures below 10°C. During winter, pull plants away from cold window glass at night. Cacti can tolerate cooler winters which actually encourages spring flowering.</p>
+        <div class="care-tip">💡 Pro tip: If your plant's leaves curl or drop suddenly, check for cold draughts — it's often a vent or gap under the door.</div>
+      </div>
+
+      <div class="care-card feed">
+        <span class="care-icon">🌿</span>
+        <h3 class="care-title">Feeding & Fertilising</h3>
+        <p class="care-body">Plants in pots need supplemental feeding as they quickly exhaust nutrients in their soil. Feed every 2–4 weeks in the growing season (spring and summer) with a balanced liquid fertiliser. Reduce to monthly in autumn and stop entirely in winter when plants are dormant. Never fertilise a dry or stressed plant — always water first, then feed. Over-fertilising causes salt build-up and leaf burn.</p>
+        <div class="care-tip">💡 Pro tip: Yellowing lower leaves on a well-lit, well-watered plant often signal a nitrogen deficiency — time to feed.</div>
+      </div>
+    </div>
+
+    <!-- Seasonal -->
+    <div class="seasonal">
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:400; color:var(--green-deep); margin-bottom:1.5rem;">Seasonal Care Calendar</h3>
+      <div class="season-tabs">
+        <button class="season-tab active" onclick="showSeason('spring', this)">🌱 Spring</button>
+        <button class="season-tab" onclick="showSeason('summer', this)">☀️ Summer</button>
+        <button class="season-tab" onclick="showSeason('autumn', this)">🍂 Autumn</button>
+        <button class="season-tab" onclick="showSeason('winter', this)">❄️ Winter</button>
+      </div>
+      <div id="spring" class="season-content active">
+        <div class="season-item"><h4>Resume Watering</h4><p>Gradually increase watering frequency as growth resumes. Check soil every 2 days as days lengthen.</p></div>
+        <div class="season-item"><h4>Begin Fertilising</h4><p>Start feeding with a balanced fertiliser every 2 weeks. This kickstarts the growing season.</p></div>
+        <div class="season-item"><h4>Repot & Propagate</h4><p>Best time to repot root-bound plants. Take cuttings from healthy stems for propagation.</p></div>
+      </div>
+      <div id="summer" class="season-content">
+        <div class="season-item"><h4>Water Generously</h4><p>Peak growing season. Most plants need watering every 1–3 days. Monitor soil closely in heat.</p></div>
+        <div class="season-item"><h4>Shade from Harsh Sun</h4><p>Protect plants from intense midday sun. Use sheer curtains to filter direct rays through windows.</p></div>
+        <div class="season-item"><h4>Watch for Pests</h4><p>Warm weather brings pests. Inspect undersides of leaves weekly. Treat with neem oil if needed.</p></div>
+      </div>
+      <div id="autumn" class="season-content">
+        <div class="season-item"><h4>Reduce Watering</h4><p>As growth slows, let the soil dry out more between waterings to avoid root rot.</p></div>
+        <div class="season-item"><h4>Wind Down Feeding</h4><p>Give one last feed in early autumn, then stop. Fertilising dormant plants can damage roots.</p></div>
+        <div class="season-item"><h4>Move Plants Closer to Light</h4><p>As days shorten, move plants to brighter positions. Clean dusty leaves to maximise light absorption.</p></div>
+      </div>
+      <div id="winter" class="season-content">
+        <div class="season-item"><h4>Minimal Watering</h4><p>Most plants need watering just once every 2–4 weeks. Check soil before every watering.</p></div>
+        <div class="season-item"><h4>No Fertilising</h4><p>Plants are dormant. Skip all feeding until you see new growth emerge in late winter.</p></div>
+        <div class="season-item"><h4>Watch Humidity</h4><p>Central heating dries out air significantly. Use humidifiers or pebble trays, especially for tropicals.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLACEMENT -->
+<section id="placement">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="section-eyebrow">Room Placement</p>
+      <h2 class="section-title">The right plant<br>for every room</h2>
+      <p class="section-desc">Each room in your home has a different environment. Match your plants to the conditions they'll thrive in.</p>
+    </div>
+
+    <div class="rooms-grid" id="roomsGrid"></div>
+
+    <!-- Light Guide -->
+    <div class="light-guide">
+      <h3 class="light-guide-title">Understanding Light Zones in Your Home</h3>
+      <div class="light-zones">
+        <div class="light-zone lz-1">
+          <div class="lz-label">Zone 1</div>
+          <div class="lz-name">Bright Direct</div>
+          <div class="lz-where">Within 1m of south-facing window</div>
+          <div class="lz-plants">Cacti, Succulents, Aloe, Herbs, Fiddle Leaf Fig</div>
+        </div>
+        <div class="light-zone lz-2">
+          <div class="lz-label">Zone 2</div>
+          <div class="lz-name">Bright Indirect</div>
+          <div class="lz-where">1–3m from south or east window</div>
+          <div class="lz-plants">Monstera, Pothos, Snake Plant, Peace Lily, Dracaena</div>
+        </div>
+        <div class="light-zone lz-3">
+          <div class="lz-label">Zone 3</div>
+          <div class="lz-name">Medium Light</div>
+          <div class="lz-where">3–5m from window, north window</div>
+          <div class="lz-plants">ZZ Plant, Cast Iron Plant, Chinese Evergreen, Ferns</div>
+        </div>
+        <div class="light-zone lz-4">
+          <div class="lz-label">Zone 4</div>
+          <div class="lz-name">Low Light</div>
+          <div class="lz-where">Corners, hallways, rooms without windows</div>
+          <div class="lz-plants">ZZ Plant (with grow light), Pothos, Snake Plant</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Leaf<span>Wise</span></div>
+  <nav class="footer-links">
+    <a href="#catalog">Plant Catalog</a>
+    <a href="#care">Care Guides</a>
+    <a href="#placement">Room Placement</a>
+  </nav>
+  <p class="footer-copy">© 2026 LeafWise. A guide to indoor plant care and placement. Grow well, live green.</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="plantModal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-plant-name" id="mName"></div>
+        <div class="modal-plant-latin" id="mLatin"></div>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-emoji" id="mEmoji"></div>
+      <div class="modal-section-title">About this plant</div>
+      <p class="modal-text" id="mAbout"></p>
+      <div class="modal-section-title">Care requirements</div>
+      <div class="modal-care-row" id="mCareRow"></div>
+      <div class="modal-section-title">Best rooms</div>
+      <div class="modal-rooms" id="mRooms"></div>
+      <div class="modal-section-title">Common issues</div>
+      <p class="modal-text" id="mIssues"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const plants = [
+  { id:1, name:"Pothos", latin:"Epipremnum aureum", emoji:"🌿", difficulty:1, categories:["easy","lowlight","air"], tags:["Low Light","Easy Care","Air Purifying"], about:"One of the most forgiving houseplants in existence. Pothos thrives in almost any indoor condition, from low-lit offices to bright living rooms. Its trailing vines look stunning in hanging baskets or climbing a trellis. It actively removes toxins like formaldehyde and benzene from the air.", care:{water:"Every 7–10 days; let top 5cm dry out",light:"Low to bright indirect light",soil:"Standard potting mix",humidity:"40–70%",temp:"15–30°C",feed:"Monthly in spring/summer"}, rooms:["Bedroom","Office","Living Room","Bathroom"], issues:"Yellow leaves usually mean overwatering. Brown tips indicate low humidity or fluoride in tap water." },
+  { id:2, name:"Monstera Deliciosa", latin:"Monstera deliciosa", emoji:"🌴", difficulty:2, categories:["tropical"], tags:["Tropical","Statement Plant","Bright Indirect"], about:"The Monstera is the undisputed king of the indoor jungle aesthetic. Its iconic split leaves (called fenestrations) develop as the plant matures. It grows rapidly in the right conditions and can reach ceiling height indoors. An excellent air purifier and a true conversation piece.", care:{water:"Every 5–7 days; let top 3cm dry",light:"Bright indirect light",soil:"Well-draining tropical mix",humidity:"60–80%",temp:"18–30°C",feed:"Every 2 weeks in summer"}, rooms:["Living Room","Hallway","Dining Room"], issues:"Yellowing leaves indicate overwatering. Brown edges suggest low humidity or direct sun exposure." },
+  { id:3, name:"Snake Plant", latin:"Sansevieria trifasciata", emoji:"🌵", difficulty:1, categories:["easy","lowlight","air"], tags:["Easy Care","Air Purifying","Drought Tolerant"], about:"NASA-certified air purifier that converts CO₂ into oxygen even at night — making it the ideal bedroom plant. Virtually indestructible, the snake plant tolerates neglect, low light, and irregular watering. Its upright, architectural form adds structure to any space.", care:{water:"Every 2–6 weeks; let soil fully dry",light:"Any light from low to bright indirect",soil:"Sandy cactus/succulent mix",humidity:"30–50%",temp:"15–30°C",feed:"Monthly in growing season"}, rooms:["Bedroom","Office","Living Room","Hallway"], issues:"Root rot from overwatering is the only real threat. If leaves yellow, reduce watering immediately." },
+  { id:4, name:"Peace Lily", latin:"Spathiphyllum wallisii", emoji:"🤍", difficulty:2, categories:["lowlight","air"], tags:["Air Purifying","Flowers","Low Light"], about:"One of few flowering plants that thrives in low-light conditions. The Peace Lily produces elegant white blooms and is highly effective at filtering indoor air pollutants. It communicates its needs clearly — it will visibly droop when it's thirsty, making it a great 'trainer' plant for new plant owners.", care:{water:"Weekly; water when leaves start to droop slightly",light:"Low to medium indirect light",soil:"Rich, moisture-retaining mix",humidity:"50–80%",temp:"18–30°C",feed:"Every 6 weeks in spring/summer"}, rooms:["Bedroom","Bathroom","Living Room","Office"], issues:"Brown leaf tips are caused by fluoride or chlorine in tap water — use filtered water when possible." },
+  { id:5, name:"Rubber Plant", latin:"Ficus elastica", emoji:"🍃", difficulty:2, categories:["easy","tropical"], tags:["Statement Plant","Easy Care","Tropical"], about:"With its glossy, deep green (or burgundy) leaves, the Rubber Plant makes a bold architectural statement. It grows tall and treelike, making it ideal for bright corners that need vertical interest. It's also a strong air purifier and relatively easy to care for.", care:{water:"Every 7–10 days; let top 2cm dry",light:"Bright indirect light",soil:"Well-draining potting mix",humidity:"40–60%",temp:"15–27°C",feed:"Monthly spring through summer"}, rooms:["Living Room","Hallway","Home Office"], issues:"Leaf drop often signals a sudden change in environment. Give it a consistent spot and avoid draughts." },
+  { id:6, name:"ZZ Plant", latin:"Zamioculcas zamiifolia", emoji:"💚", difficulty:1, categories:["easy","lowlight"], tags:["Easy Care","Low Light","Drought Tolerant"], about:"The ZZ Plant is practically indestructible. Its waxy, deep green leaves store water in their rhizomes, making it exceptionally drought-tolerant. Ideal for offices, apartments, and anyone prone to forgetting to water. It grows slowly but lives for decades with minimal care.", care:{water:"Every 2–3 weeks; extremely drought tolerant",light:"Low to bright indirect light",soil:"Well-draining, gritty mix",humidity:"40–60%",temp:"15–30°C",feed:"Every 2 months in growing season"}, rooms:["Office","Bedroom","Living Room","Hallway"], issues:"Yellowing stems are a sign of overwatering — the number one way to kill a ZZ. When in doubt, don't water." },
+  { id:7, name:"Aloe Vera", latin:"Aloe barbadensis miller", emoji:"🌵", difficulty:1, categories:["easy","succulent"], tags:["Medicinal","Easy Care","Succulent"], about:"A plant with genuine utility — break open a leaf and apply the gel directly to minor burns, sunburn, or skin irritation. Aloe vera thrives in sunny spots with minimal watering. It produces offsets (pups) that can be separated and potted. A staple in kitchen windowsills worldwide.", care:{water:"Every 2–3 weeks; let soil fully dry",light:"Bright direct or indirect light",soil:"Sandy cactus mix",humidity:"30–50%",temp:"18–30°C",feed:"Once or twice per year"}, rooms:["Kitchen","Bathroom","Windowsill"], issues:"Root rot from overwatering is the primary killer. Brown, mushy leaves at the base confirm rot." },
+  { id:8, name:"Fiddle Leaf Fig", latin:"Ficus lyrata", emoji:"🌳", difficulty:3, categories:["tropical"], tags:["Statement Plant","Bright Light","Tropical"], about:"The most Instagrammed houseplant of the decade. The Fiddle Leaf Fig features enormous, violin-shaped leaves that make an extraordinary visual impact. It is, however, a diva — it demands bright, consistent light, stable temperatures, and doesn't like being moved. Reward the effort and it will grow magnificently.", care:{water:"Every 7 days; let top 5cm dry",light:"Bright indirect, near south window",soil:"Well-draining potting mix",humidity:"50–70%",temp:"18–30°C",feed:"Monthly spring through summer"}, rooms:["Living Room","Dining Room"], issues:"Brown spots on leaves are caused by overwatering, root rot, bacterial infection, or inconsistent watering. Diagnose carefully." },
+  { id:9, name:"Boston Fern", latin:"Nephrolepis exaltata", emoji:"🌿", difficulty:3, categories:["air"], tags:["Humidity Lover","Air Purifying","Lush"], about:"The Boston Fern is an extraordinary air purifier — one of the most effective houseplants for removing formaldehyde and xylene from indoor air. Its lush, arching fronds create a tropical atmosphere. It demands high humidity and consistent moisture, making it ideal for bathrooms or kitchens.", care:{water:"Keep evenly moist; never let dry out",light:"Bright indirect, no direct sun",soil:"Rich, moisture-retaining mix",humidity:"70–80%",temp:"15–24°C",feed:"Monthly in growing season"}, rooms:["Bathroom","Kitchen","Living Room"], issues:"Dry brown fronds indicate low humidity. Move to bathroom or place on a pebble water tray immediately." },
+  { id:10, name:"Spider Plant", latin:"Chlorophytum comosum", emoji:"🌱", difficulty:1, categories:["easy","air"], tags:["Easy Care","Air Purifying","Pet Safe"], about:"The Spider Plant is one of the safest houseplants for homes with cats and dogs. It produces cascading 'babies' (spiderettes) on long stems that can be propagated easily. Excellent air purifier, tolerates a range of conditions, and practically grows itself. A wonderful first plant for children.", care:{water:"Every 7 days; let top 2cm dry",light:"Medium to bright indirect light",soil:"Standard potting mix",humidity:"40–70%",temp:"13–27°C",feed:"Monthly in spring/summer"}, rooms:["Bedroom","Nursery","Kitchen","Office"], issues:"Brown tips are common with fluoridated water or over-fertilising. Use rainwater or filtered water for best results." },
+  { id:11, name:"Cactus Mix", latin:"Cactaceae family", emoji:"🌵", difficulty:1, categories:["easy","succulent"], tags:["Drought Tolerant","Succulent","Low Maintenance"], about:"A curated collection of cacti brings a desert landscape indoors. Cacti are among the most low-maintenance plants imaginable — they evolved to survive months without water. They shine in sunny windowsills and add striking sculptural forms to a space. Water sparingly in winter.", care:{water:"Every 2–4 weeks in summer; monthly in winter",light:"Bright direct sunlight",soil:"Sandy cactus mix",humidity:"10–30%",temp:"15–35°C",feed:"Once per month in summer only"}, rooms:["Windowsill","Kitchen","Home Office"], issues:"Overwatering causes soft, brown, mushy stems — fatal and fast. When in doubt, wait another week." },
+  { id:12, name:"Philodendron", latin:"Philodendron hederaceum", emoji:"🌿", difficulty:2, categories:["easy","tropical"], tags:["Easy Care","Tropical","Trailing"], about:"The heart-leaf Philodendron is a versatile, fast-growing tropical with heart-shaped, glossy leaves. It trails beautifully from shelves or can be trained to climb. More forgiving than Pothos in terms of light preferences and even more vigorous. Produces oxygen all night — excellent for bedrooms.", care:{water:"Every 7 days; let top 3cm dry",light:"Medium to bright indirect",soil:"Well-draining tropical mix",humidity:"50–70%",temp:"18–30°C",feed:"Every 2 weeks in summer"}, rooms:["Living Room","Bedroom","Home Office"], issues:"Yellow leaves signal overwatering or root-bound conditions. Brown leaves indicate too much direct light." }
+];
+
+const rooms = [
+  {
+    name:"Living Room", emoji:"🛋️", bg:"#E8F0DF", condition:"Bright to medium light, stable temperature",
+    plants:[
+      {name:"Monstera Deliciosa", emoji:"🌴", why:"Bold statement, loves bright indirect light", badge:"Statement", badgeColor:"#4A7C2F", badgeBg:"#E8F0DF"},
+      {name:"Fiddle Leaf Fig", emoji:"🌳", why:"Architectural form fills empty corners", badge:"Bright Light", badgeColor:"#8A6A00", badgeBg:"#FFF8E0"},
+      {name:"Peace Lily", emoji:"🤍", why:"Purifies air in enclosed spaces", badge:"Air Purifier", badgeColor:"#5A2A8A", badgeBg:"#EDE0FF"},
+      {name:"Rubber Plant", emoji:"🍃", why:"Easy care, gorgeous deep foliage", badge:"Easy", badgeColor:"#4A7C2F", badgeBg:"#E8F0DF"}
+    ]
+  },
+  {
+    name:"Bedroom", emoji:"🛏️", bg:"#EDE8F5", condition:"Medium to low light, cooler nights",
+    plants:[
+      {name:"Snake Plant", emoji:"🌵", why:"Produces oxygen at night, improves sleep", badge:"Night O₂", badgeColor:"#5A2A8A", badgeBg:"#EDE0FF"},
+      {name:"Peace Lily", emoji:"🤍", why:"Reduces airborne allergens", badge:"Air Purifier", badgeColor:"#5A2A8A", badgeBg:"#EDE0FF"},
+      {name:"Pothos", emoji:"🌿", why:"Tolerates low light, removes toxins", badge:"Low Light", badgeColor:"#2A5C8A", badgeBg:"#E0F0FF"},
+      {name:"Lavender", emoji:"🌸", why:"Promotes relaxation and better sleep", badge:"Calming", badgeColor:"#8A6A00", badgeBg:"#FFF8E0"}
+    ]
+  },
+  {
+    name:"Bathroom", emoji:"🚿", bg:"#DCF0F5", condition:"High humidity, indirect light",
+    plants:[
+      {name:"Boston Fern", emoji:"🌿", why:"Thrives in humid conditions", badge:"Humidity Lover", badgeColor:"#2A5C8A", badgeBg:"#E0F0FF"},
+      {name:"Peace Lily", emoji:"🤍", why:"Loves moisture, thrives in low light", badge:"Low Light", badgeColor:"#2A5C8A", badgeBg:"#E0F0FF"},
+      {name:"Aloe Vera", emoji:"🌵", why:"Handy for minor skin irritations", badge:"Medicinal", badgeColor:"#4A7C2F", badgeBg:"#E8F0DF"},
+      {name:"Orchid", emoji:"🌸", why:"Loves humidity, adds elegance", badge:"Decorative", badgeColor:"#8A6A00", badgeBg:"#FFF8E0"}
+    ]
+  },
+  {
+    name:"Kitchen", emoji:"🍳", bg:"#FFF0E0", condition:"Variable light, temperature fluctuations",
+    plants:[
+      {name:"Herbs (Basil, Mint)", emoji:"🌱", why:"Functional and fragrant on windowsills", badge:"Edible", badgeColor:"#4A7C2F", badgeBg:"#E8F0DF"},
+      {name:"Aloe Vera", emoji:"🌵", why:"Immediate first aid for minor burns", badge:"Medicinal", badgeColor:"#4A7C2F", badgeBg:"#E8F0DF"},
+      {name:"Spider Plant", emoji:"🌿", why:"Purifies air from cooking fumes", badge:"Air Purifier", badgeColor:"#5A2A8A", badgeBg:"#EDE0FF"},
+      {name:"Pothos", emoji:"🌿", why:"Thrives above cabinets in any light", badge:"Versatile", badgeColor:"#2A5C8A", badgeBg:"#E0F0FF"}
+    ]
+  },
+  {
+    name:"Home Office", emoji:"💻", bg:"#E8EEF8", condition:"Medium light, dry air from equipment",
+    plants:[
+      {name:"ZZ Plant", emoji:"💚", why:"Tolerates neglect during busy periods", badge:"Low Maintenance", badgeColor:"#4A7C2F", badgeBg:"#E8F0DF"},
+      {name:"Snake Plant", emoji:"🌵", why:"Cleans air, zero fuss needed", badge:"Air Purifier", badgeColor:"#5A2A8A", badgeBg:"#EDE0FF"},
+      {name:"Pothos", emoji:"🌿", why:"Reduces stress, thrives in AC rooms", badge:"Stress Reducer", badgeColor:"#8A6A00", badgeBg:"#FFF8E0"},
+      {name:"Cactus", emoji:"🌵", why:"Sits on desk, needs zero attention", badge:"Zero Effort", badgeColor:"#4A7C2F", badgeBg:"#E8F0DF"}
+    ]
+  },
+  {
+    name:"Hallway", emoji:"🚪", bg:"#F0EDE8", condition:"Low light, draughts possible",
+    plants:[
+      {name:"Cast Iron Plant", emoji:"🌿", why:"Tolerates almost zero light", badge:"Super Hardy", badgeColor:"#4A4A47", badgeBg:"#F0EDE8"},
+      {name:"ZZ Plant", emoji:"💚", why:"Survives in dim hallway conditions", badge:"Low Light", badgeColor:"#2A5C8A", badgeBg:"#E0F0FF"},
+      {name:"Snake Plant", emoji:"🌵", why:"Upright form works in narrow spaces", badge:"Architectural", badgeColor:"#4A7C2F", badgeBg:"#E8F0DF"},
+      {name:"Philodendron", emoji:"🌿", why:"Trails beautifully from a shelf", badge:"Trailing", badgeColor:"#8A6A00", badgeBg:"#FFF8E0"}
+    ]
+  }
+];
+
+function renderPlants(filter='all') {
+  const grid = document.getElementById('plantGrid');
+  const filtered = filter === 'all' ? plants : plants.filter(p => p.categories.includes(filter));
+  grid.innerHTML = filtered.map(p => `
+    <div class="plant-card" onclick="openModal(${p.id})">
+      <div class="plant-card-img" style="background:${p.id%3===0?'#D4E8C2':p.id%3===1?'#EAD9C5':'#C5D9E8'}">
+        <span style="font-size:4.5rem">${p.emoji}</span>
+      </div>
+      <div class="plant-card-body">
+        <div class="plant-name">${p.name}</div>
+        <div class="plant-latin">${p.latin}</div>
+        <div class="plant-tags">${p.tags.map(t => `<span class="tag ${t==='Easy Care'||t==='Low Maintenance'?'tag-easy':t==='Air Purifying'||t==='Air Purifier'?'tag-purify':t==='Low Light'||t==='Drought Tolerant'?'tag-water':'tag-medium'}">${t}</span>`).join('')}</div>
+        <div class="plant-card-footer">
+          <span>${p.difficulty===1?'Easy':p.difficulty===2?'Moderate':'Expert'}</span>
+          <div class="care-dots">
+            ${[1,2,3].map(n=>`<div class="care-dot${n>p.difficulty?' empty':''}"></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterPlants(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPlants(cat);
+}
+
+function renderRooms() {
+  document.getElementById('roomsGrid').innerHTML = rooms.map(r => `
+    <div class="room-card">
+      <div class="room-header">
+        <div class="room-icon-wrap" style="background:${r.bg}">${r.emoji}</div>
+        <div>
+          <div class="room-name">${r.name}</div>
+          <div class="room-cond">${r.condition}</div>
+        </div>
+      </div>
+      <div class="room-divider"></div>
+      <div class="room-plants">
+        ${r.plants.map(p => `
+          <div class="room-plant-item">
+            <span class="room-plant-emoji">${p.emoji}</span>
+            <div>
+              <div class="room-plant-name">${p.name}</div>
+              <div class="room-plant-why">${p.why}</div>
+            </div>
+            <span class="room-condition-badge" style="background:${p.badgeBg};color:${p.badgeColor}">${p.badge}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function openModal(id) {
+  const p = plants.find(x => x.id === id);
+  document.getElementById('mName').textContent = p.name;
+  document.getElementById('mLatin').textContent = p.latin;
+  document.getElementById('mEmoji').textContent = p.emoji;
+  document.getElementById('mAbout').textContent = p.about;
+  document.getElementById('mCareRow').innerHTML = Object.entries(p.care).map(([k,v]) => `
+    <div class="modal-care-item">
+      <div class="mci-icon">${{water:'💧',light:'☀️',soil:'🪴',humidity:'🌫️',temp:'🌡️',feed:'🌿'}[k]}</div>
+      <div class="mci-label">${k.charAt(0).toUpperCase()+k.slice(1)}</div>
+      <div class="mci-val">${v}</div>
+    </div>
+  `).join('');
+  document.getElementById('mRooms').innerHTML = p.rooms.map(r => `<span class="modal-room-tag">${r}</span>`).join('');
+  document.getElementById('mIssues').textContent = p.issues;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+
+function showSeason(season, btn) {
+  document.querySelectorAll('.season-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.season-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(season).classList.add('active');
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+renderPlants();
+renderRooms();
+</script>
+</body>
+</html>
